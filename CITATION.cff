@@ -7,13 +7,27 @@ authors:
     given-names: "Bernardo"
     affiliation: "Independent Researcher"
     orcid: "https://orcid.org/0009-0001-4667-150X"
+repository-code: "https://github.com/king-tero/even-theta-path-dependence"
+url: "https://doi.org/10.5281/zenodo.25526856"
+doi: "10.5281/zenodo.25526856"
 license: Apache-2.0
+date-released: "2026-12-22"
 preferred-citation:
-  type: unpublished
+  type: article
+  title: "The dependence on the number of paths in even theta graphs"
   authors:
     - family-names: "Quintero"
       given-names: "Bernardo"
+      affiliation: "Independent Researcher"
       orcid: "https://orcid.org/0009-0001-4667-150X"
-  title: "The dependence on the number of paths in even theta graphs"
+  doi: "10.5281/zenodo.25526856"
+  url: "https://doi.org/10.5281/zenodo.25526856"
   year: 2026
   month: 12
+  identifiers:
+    - type: doi
+      value: "10.5281/zenodo.25526856"
+      description: "DataCite / Zenodo archival DOI"
+    - type: other
+      value: "certxiv:2612.00162"
+      description: "certXiv publication (https://certxiv.org/abs/certxiv:2612.00162)"
