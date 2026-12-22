@@ -1,0 +1,89 @@
+name: Verify the article package
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      rebuild_lean:
+        description: Build the Lean sources and replay the kernel checks
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  artifacts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Check files, claim mappings and proof coverage
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum --strict -c SHA256SUMS
+          awk '$1=="#print" && $2=="axioms" {print $3}' lean/Checks.lean \
+            | diff -u validation/targets.txt -
+          python3 -B - <<'PY'
+          import graphlib, json, pathlib, re
+          article = pathlib.Path("theta.tex").read_text()
+          claims = json.loads(pathlib.Path("validation/claims.json").read_text())
+          targets = pathlib.Path("validation/targets.txt").read_text().splitlines()
+          graph = {c["key"]: c["dependencies"] for c in claims}
+          if len(graph) != len(claims) or set(graphlib.TopologicalSorter(graph).static_order()) != set(graph):
+              raise ValueError("Duplicate key or unknown dependency")
+          if sorted(c["declaration"] for c in claims) != sorted(targets):
+              raise ValueError("Claim declarations differ from the target list")
+          if len({c["quote"] for c in claims}) != len(claims):
+              raise ValueError("Repeated quotation")
+          for c in claims:
+              if not re.fullmatch("[a-z][a-z0-9]*(_[a-z0-9]+)*", c["key"]) or article.count(c["quote"]) != 1:
+                  raise ValueError(c["key"])
+          PY
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          zstd -dc validation/r40.ndjson.zst > "$tmp/r40.ndjson"
+          (cd "$tmp" && sha256sum --strict -c "$GITHUB_WORKSPACE/validation/export.sha256")
+          python3 -B validation/coverage.py "$tmp/r40.ndjson" validation/targets.txt \
+            | diff -u validation/report/coverage.log -
+
+  sources:
+    if: github.event_name == 'workflow_dispatch' && inputs.rebuild_lean
+    needs: artifacts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Install Elan
+        working-directory: ${{ runner.temp }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o elan.tar.gz \
+            https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz" | sha256sum -c -
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build with the pinned toolchain and check axioms and statements
+        working-directory: lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version | grep -F 'version 4.34.1'
+          lake exe cache get
+          lake build
+          lake env lean -DautoImplicit=false -DwarningAsError=true Checks.lean
+          lake env lean -DautoImplicit=false -DwarningAsError=true Statements.lean \
+            | cmp ../validation/report/statements.txt -
+          lake env leanchecker --fresh -v Theta

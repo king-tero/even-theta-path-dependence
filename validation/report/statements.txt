@@ -1,0 +1,131 @@
+def Theta.walk : {X Y : Type} → (X → Y → Prop) → X → List (Y × X) → X → Prop :=
+fun {X Y : Type} (A : X → Y → Prop) (x : X) (p : List (Y × X)) (b : X) =>
+  List.brecOn (motive := fun (p : List (Y × X)) => X → Prop) p (Theta.walk._f A b) x
+@[instance_reducible] def Theta.walk.match_1.{u_1} : {X Y : Type} →
+  (motive : List (Y × X) → Sort u_1) →
+    (p : List (Y × X)) →
+      (Unit → motive []) → ((y : Y) → (z : X) → (tail : List (Y × X)) → motive ((y, z) :: tail)) → motive p :=
+fun {X Y : Type} (motive : List (Y × X) → Sort u_1) (p : List (Y × X)) (h_1 : Unit → motive [])
+    (h_2 : (y : Y) → (z : X) → (tail : List (Y × X)) → motive ((y, z) :: tail)) =>
+  List.casesOn p (h_1 ()) fun (head : Y × X) (tail : List (Y × X)) =>
+    Prod.casesOn head fun (fst : Y) (snd : X) => h_2 fst snd tail
+@[reducible] def Theta.walk._f : {X Y : Type} →
+  (X → Y → Prop) → X → (p : List (Y × X)) → List.below (motive := fun (p : List (Y × X)) => X → Prop) p → X → Prop :=
+fun {X Y : Type} (A : X → Y → Prop) (b : X) (p : List (Y × X))
+    (f : List.below (motive := fun (p : List (Y × X)) => X → Prop) p) (x : X) =>
+  (match (motive := (p : List (Y × X)) → List.below (motive := fun (p : List (Y × X)) => X → Prop) p → Prop) p with
+    | [] => fun (x_1 : List.below (motive := fun (p : List (Y × X)) => X → Prop) []) => x = b
+    | (y, z) :: tail => fun (x_1 : List.below (motive := fun (p : List (Y × X)) => X → Prop) ((y, z) :: tail)) =>
+      A x y ∧ A z y ∧ x_1.1 z)
+    f
+def Theta.girthGT : {X Y : Type} → (X → Y → Prop) → ℕ → Prop :=
+fun {X Y : Type} (A : X → Y → Prop) (k : ℕ) =>
+  ∀ (x : X) (p : List (Y × X)),
+    2 ≤ p.length → p.length ≤ k → Theta.walk A x p x → (List.map Prod.fst p).Nodup → (List.map Prod.snd p).Nodup → False
+def Theta.path : {X Y : Type} → (X → Y → Prop) → X → List (Y × X) → X → Prop :=
+fun {X Y : Type} (A : X → Y → Prop) (x : X) (p : List (Y × X)) (b : X) =>
+  Theta.walk A x p b ∧ (List.map Prod.fst p).Nodup ∧ (x :: List.map Prod.snd p).Nodup
+Theta.to_vertex {X Y : Type} {A : X → Y → Prop} {x b : X} {p : List (Y × X)} (hw : Theta.walk A x p b) {z : X}
+  (hz : z ∈ List.map Prod.snd p) : ∃ (q : List (Y × X)), q.Sublist p ∧ 0 < q.length ∧ Theta.walk A x q z
+Theta.no_return {X Y : Type} {k : ℕ} {A : X → Y → Prop} {x b : X} {p : List (Y × X)} {y : Y} {a : X}
+  (hg : Theta.girthGT A k) (hxy : A x y) (hay : A a y) (hp : Theta.path A a p b) (hy : y ∉ List.map Prod.fst p)
+  (hlen : p.length < k) (hne : x ≠ a) : (x :: a :: List.map Prod.snd p).Nodup
+def Theta.reduce : {X Y : Type} → [DecidableEq X] → X → List (Y × X) → List (Y × X) :=
+fun {X Y : Type} [DecidableEq X] (x : X) (p : List (Y × X)) =>
+  List.brecOn (motive := fun (p : List (Y × X)) => X → List (Y × X)) p Theta.reduce._f x
+@[reducible] def Theta.reduce._f : {X Y : Type} →
+  [DecidableEq X] →
+    (p : List (Y × X)) → List.below (motive := fun (p : List (Y × X)) => X → List (Y × X)) p → X → List (Y × X) :=
+fun {X Y : Type} [DecidableEq X] (p : List (Y × X))
+    (f : List.below (motive := fun (p : List (Y × X)) => X → List (Y × X)) p) (x : X) =>
+  (match (motive :=
+      (p : List (Y × X)) → List.below (motive := fun (p : List (Y × X)) => X → List (Y × X)) p → List (Y × X)) p with
+    | [] => fun (x : List.below (motive := fun (p : List (Y × X)) => X → List (Y × X)) []) => []
+    | (y, a) :: tail =>
+      fun (x_1 : List.below (motive := fun (p : List (Y × X)) => X → List (Y × X)) ((y, a) :: tail)) =>
+      if x = a then x_1.1 a else (y, a) :: x_1.1 a)
+    f
+Theta.reduce_spec {X Y : Type} {k : ℕ} {A : X → Y → Prop} {x b : X} {p : List (Y × X)} [DecidableEq X]
+  (hg : Theta.girthGT A k) (hw : Theta.walk A x p b) (hn : (List.map Prod.fst p).Nodup) (hk : p.length ≤ k) :
+  (Theta.reduce x p).Sublist p ∧
+    Theta.path A x (Theta.reduce x p) b ∧ (Theta.reduce x p = [] → ∀ z ∈ List.map Prod.snd p, z = x)
+Theta.path_ne {X Y : Type} {A : X → Y → Prop} {x b : X} {p : List (Y × X)} (hp : Theta.path A x p b) (h : p ≠ []) :
+  x ≠ b
+Theta.common_unique {X Y : Type} {k : ℕ} {A : X → Y → Prop} {x : X} {v w : Y} {a : X} (hg : Theta.girthGT A k)
+  (hk : 2 ≤ k) (hvw : v ≠ w) (hxv : A x v) (hxw : A x w) (hav : A a v) (haw : A a w) : x = a
+def Theta.clone : {X Y : Type} → (r : ℕ) → (X → Y → Prop) → X × Fin r → Y → Prop :=
+fun {X Y : Type} (r : ℕ) (A : X → Y → Prop) (x : X × Fin r) (y : Y) => A x.1 y
+def Theta.separated : {Y Z : Type} → Finset ℕ → (ℕ → List (Y × Z)) → Prop :=
+fun {Y Z : Type} (s : Finset ℕ) (p : ℕ → List (Y × Z)) =>
+  ∀ i ∈ s, ∀ j ∈ s, i ≠ j → ∀ y ∈ List.map Prod.fst (p i), y ∉ List.map Prod.fst (p j)
+def Theta.capX : {X Y : Type} → (X → Y → Prop) → ℕ → ℕ → Prop :=
+fun {X Y : Type} (A : X → Y → Prop) (k B : ℕ) =>
+  ∀ (x b : X),
+    x ≠ b →
+      ∀ (s : Finset ℕ) (p : ℕ → List (Y × X)),
+        Theta.separated s p → (∀ i ∈ s, p i ≠ [] ∧ (p i).length ≤ k ∧ Theta.path A x (p i) b) → s.card ≤ B
+def Theta.capY : {X Y : Type} → (X → Y → Prop) → ℕ → ℕ → Prop :=
+fun {X Y : Type} (A : X → Y → Prop) (k B : ℕ) =>
+  ∀ (v w : Y),
+    v ≠ w →
+      ∀ (s : Finset ℕ) (a b : ℕ → X) (p : ℕ → List (Y × X)),
+        Theta.separated s p →
+          (∀ i ∈ s,
+              A (a i) v ∧
+                A (b i) w ∧
+                  v ∉ List.map Prod.fst (p i) ∧
+                    w ∉ List.map Prod.fst (p i) ∧ p i ≠ [] ∧ (p i).length + 1 ≤ k ∧ Theta.path A (a i) (p i) (b i)) →
+            s.card ≤ B
+def Theta.project : {X Y : Type} → {r : ℕ} → List (Y × X × Fin r) → List (Y × X) :=
+fun {X Y : Type} {r : ℕ} (p : List (Y × X × Fin r)) => List.map (fun (e : Y × X × Fin r) => (e.1, e.2.1)) p
+def Theta.core : {X Y : Type} → {r : ℕ} → X × Fin r → List (Y × X × Fin r) → List (Y × X) :=
+fun {X Y : Type} {r : ℕ} (x : X × Fin r) (p : List (Y × X × Fin r)) => Theta.reduce x.1 (Theta.project p)
+Theta.project_walk {X Y : Type} {r : ℕ} {A : X → Y → Prop} {x b : X × Fin r} {p : List (Y × X × Fin r)}
+  (h : Theta.walk (Theta.clone r A) x p b) : Theta.walk A x.1 (Theta.project p) b.1
+Theta.project_labels {X Y : Type} {r : ℕ} (p : List (Y × X × Fin r)) :
+  List.map Prod.fst (Theta.project p) = List.map Prod.fst p
+Theta.core_spec {X Y : Type} {k r : ℕ} {A : X → Y → Prop} {x b : X × Fin r} {p : List (Y × X × Fin r)}
+  (hg : Theta.girthGT A k) (hw : Theta.walk (Theta.clone r A) x p b) (hn : (List.map Prod.fst p).Nodup)
+  (hl : p.length ≤ k) :
+  Theta.path A x.1 (Theta.core x p) b.1 ∧
+    (Theta.core x p).length ≤ p.length ∧
+      List.map Prod.fst (Theta.core x p) ⊆ List.map Prod.fst p ∧
+        (Theta.core x p = [] → x.1 = b.1 ∧ ((List.map Prod.snd p).headD x).1 = x.1)
+Theta.split_count {X : Type} {r B : ℕ} (s : Finset ℕ) (f : ℕ → X × Fin r) (p : ℕ → Prop) [DecidablePred p]
+  (hinj : ∀ i ∈ s, ∀ j ∈ s, f i = f j → i = j) (hgood : (Finset.filter p s).card ≤ B)
+  (hbad : ∀ i ∈ s, ¬p i → ∀ j ∈ s, ¬p j → (f i).1 = (f j).1) : s.card ≤ B + r
+def Theta.disjointXs : {Z : Type} → Finset ℕ → (ℕ → List Z) → Prop :=
+fun {Z : Type} (s : Finset ℕ) (xs : ℕ → List Z) => ∀ i ∈ s, ∀ j ∈ s, i ≠ j → ∀ x ∈ xs i, x ∉ xs j
+def Theta.fromX : {X Y : Type} → (X → Y → Prop) → ℕ → ℕ → Prop :=
+fun {X Y : Type} (A : X → Y → Prop) (k B : ℕ) =>
+  ∀ (x b : X),
+    x ≠ b →
+      ∀ (s : Finset ℕ) (p : ℕ → List (Y × X)),
+        Theta.separated s p →
+          (Theta.disjointXs s fun (i : ℕ) => (List.map Prod.snd (p i)).dropLast) →
+            (∀ i ∈ s, (p i).length = k ∧ Theta.path A x (p i) b) → s.card ≤ B
+def Theta.fromY : {X Y : Type} → (X → Y → Prop) → ℕ → ℕ → Prop :=
+fun {X Y : Type} (A : X → Y → Prop) (k B : ℕ) =>
+  ∀ (v w : Y),
+    v ≠ w →
+      ∀ (s : Finset ℕ) (a b : ℕ → X) (p : ℕ → List (Y × X)),
+        Theta.separated s p →
+          (Theta.disjointXs s fun (i : ℕ) => a i :: List.map Prod.snd (p i)) →
+            (∀ i ∈ s,
+                A (a i) v ∧
+                  A (b i) w ∧
+                    v ∉ List.map Prod.fst (p i) ∧
+                      w ∉ List.map Prod.fst (p i) ∧ (p i).length + 1 = k ∧ Theta.path A (a i) (p i) (b i)) →
+              s.card ≤ B
+Theta.head_internal {X Y : Type} (x : X) (p : List (Y × X)) (h : 2 ≤ p.length) :
+  (List.map Prod.snd p).headD x ∈ (List.map Prod.snd p).dropLast
+Theta.separated_subfamily {X Y : Type} {s t : Finset ℕ} {Z : Type} {p : ℕ → List (Y × Z)} {q : ℕ → List (Y × X)}
+  (hp : Theta.separated s p) (ht : t ⊆ s) (hq : ∀ i ∈ s, List.map Prod.fst (q i) ⊆ List.map Prod.fst (p i)) :
+  Theta.separated t q
+Theta.copy_X {X Y : Type} {k r B : ℕ} {A : X → Y → Prop} (hk : 2 ≤ k) (hg : Theta.girthGT A k) (hc : Theta.capX A k B) :
+  Theta.fromX (Theta.clone r A) k (B + r)
+Theta.copy_Y {X Y : Type} {k r B : ℕ} {A : X → Y → Prop} (hk : 2 ≤ k) (hg : Theta.girthGT A k) (hc : Theta.capY A k B) :
+  Theta.fromY (Theta.clone r A) k (B + r)
+Theta.copy_bound {X Y : Type} {k r B : ℕ} {A : X → Y → Prop} (hk : 2 ≤ k) (hg : Theta.girthGT A k)
+  (hx : Theta.capX A k B) (hy : Theta.capY A k B) :
+  Theta.fromX (Theta.clone r A) k (B + r) ∧ Theta.fromY (Theta.clone r A) k (B + r)

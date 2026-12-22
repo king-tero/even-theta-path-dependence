@@ -1,0 +1,1119 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[left=27mm,right=27mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The dependence on the number of paths in even theta graphs},
+ pdfauthor={Bernardo Quintero},
+ pdfsubject={Extremal graph theory},
+ pdfkeywords={theta graphs, Turan numbers, internally disjoint paths, random algebraic method}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{claim}{Claim}[section]
+\newtheorem{proposition}[claim]{Proposition}
+\newcommand{\Th}{\Theta}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\printdoi}[1]{\href{https://doi.org/#1}{doi:\,\nolinkurl{#1}}}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[1]
+\title{\bfseries The dependence on the number of paths\\ in even theta graphs}
+\author{Bernardo Quintero\\[-1pt]
+\small\href{mailto:bernardo.quintero@gmail.com}{bernardo.quintero@gmail.com}\\[-1pt]
+\small\href{https://orcid.org/0009-0001-4667-150X}{ORCID 0009-0001-4667-150X}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\vspace{-1em}
+\begin{abstract}
+How many edges force two vertices to be joined by $t$ internally
+disjoint paths of length four? On $n$ vertices the answer has order
+$\sqrt t\,n^{5/4}$ when $t$ lies between a sufficiently large multiple
+of $\log n$ and $n^{1/10}$. The upper bound comes from counting
+six-cycles in two ways. For large fixed $t$ we narrow the gap between
+the lower and upper powers of $t$ obtained by Bukh and Tait, both for
+length four and for length six. Copying just one side of a bipartite
+graph improves the lower bound for every even length greater than two.
+\end{abstract}
+
+\section{Introduction}
+
+How much denser can a graph be if we allow twice as many internally
+disjoint paths between each pair of vertices? We ask this question
+for paths of one prescribed length.
+
+Write $\Th_{\ell,t}$ for the union of $t$ internally vertex-disjoint
+paths of length $\ell$ with the same two distinct endpoints. Thus
+$\Th_{\ell,2}$ is a cycle and $\Th_{2,t}=K_{2,t}$. Let $\ex(n,H)$ be
+the maximum number of edges in a simple graph on $n$ vertices that
+contains no copy of $H$. For fixed $\ell\ge2$ and sufficiently large
+fixed $t$, Faudree and Simonovits~\cite{FS} and Conlon~\cite{C} give
+\[
+ \ex(n,\Th_{\ell,t})=\Theta_{\ell,t}(n^{1+1/\ell}).
+\]
+Our question concerns the dependence of the constants on $t$. For
+length two the leading constant is $\sqrt{t-1}/2$ for fixed
+$t\ge2$~\cite{F}.
+
+Bukh and Tait~\cite[Theorems~1--3]{BT} found the power $1-1/\ell$
+of $t$ for odd $\ell\ge3$. For even $\ell$ their lower and upper
+powers were $1/\ell$ and $1-1/\ell$, respectively. They asked to
+close this gap. We start with the first length where the powers differ.
+
+\begin{theorem}\label{thm:four}
+For integers $2\le t\le n$,
+\[
+ \ex(n,\Th_{4,t})=O\bigl(\sqrt t\,n^{5/4}+t^3 n\bigr).
+\]
+There is an absolute constant $A$ such that, uniformly for
+$2\le t\le n^{1/10}$ with $t\ge A\log n$,
+\[
+ \ex(n,\Th_{4,t})=\Theta\bigl(\sqrt t\,n^{5/4}\bigr).
+\]
+\end{theorem}
+
+The upper bound applies also when $t$ is fixed. The matching
+construction uses a union bound over pairs of vertices, which
+explains the logarithmic lower cutoff. Section~\ref{sec:layers}
+gives a different construction for large fixed $t$.
+
+\begin{theorem}\label{thm:six}
+Uniformly for $2\le t\le n^{1/15}$,
+\[
+ \ex(n,\Th_{6,t})=O\bigl(t^{2/3}n^{7/6}\bigr).
+\]
+\end{theorem}
+
+The lower bounds use the same operation on two different starting graphs.
+
+\begin{theorem}\label{thm:lower}
+For each fixed even $\ell\ge4$ there are constants $t_\ell\ge2$
+and $A_\ell$ such that, uniformly for integers $t_\ell\le t\le n$,
+\[
+ \ex(n,\Th_{\ell,t})=\Omega_\ell\bigl(t^{2(\ell-1)/\ell^2}n^{1+1/\ell}\bigr).
+\]
+If moreover $t\ge A_\ell\log n$, we have the stronger bound
+\[
+ \ex(n,\Th_{\ell,t})=\Omega_\ell\bigl(\sqrt t\,n^{1+1/\ell}+tn\bigr).
+\]
+\end{theorem}
+
+For example, with $t$ large and then $n$ sufficiently large in terms of $t$, the resulting intervals for the power of $t$ are
+\[
+\begin{array}{c|cc}
+ \text{path length} & \text{Bukh--Tait} & \text{here}\\ \hline
+ 4 &[1/4,3/4]&[3/8,1/2]\\
+ 6 &[1/6,5/6]&[5/18,2/3].
+\end{array}
+\]
+The intervals summarize upper and lower bounds. The dependence need
+not be a pure power. In particular, the Bukh--Tait upper power is
+not sharp for $\ell=4,6$.
+
+For small fixed $t$ the problem looks different. Verstra\"ete and
+Williford~\cite{VW} constructed dense $\Th_{4,3}$-free graphs.
+A subsequent remark~\cite[\S6, p.~86, second bullet]{VW} suggests
+replacing every vertex of their graph by $k$ copies to obtain a
+$\Th_{4,2k+1}$-free graph. For $k\ge2$ this can create the very paths
+one wants to avoid, with two copies of a single vertex as endpoints.
+We give the paths explicitly in Section~\ref{sec:lower}. This is
+why we copy only one side of a bipartite graph.
+
+The same distinction between many paths and many \emph{disjoint}
+paths also guides the upper bounds. Figure~\ref{fig:cycles} shows
+how we count a cycle twice. A pair of short paths with disjoint
+interiors gives a long path between two neighbors of $x$. To make
+use of the forbidden theta we must bound how many of these long
+paths can pass through a given vertex.
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(330,65)(0,-1)
+\linethickness{.45pt}
+\put(14,31){\line(2,1){34}}
+\put(14,31){\line(2,-1){34}}
+\put(180,31){\line(2,1){34}}
+\put(180,31){\line(2,-1){34}}
+\linethickness{1.35pt}
+\put(48,48){\line(1,0){44}}
+\put(92,48){\line(2,-1){34}}
+\put(48,14){\line(1,0){44}}
+\put(92,14){\line(2,1){34}}
+\put(214,48){\line(1,0){68}}
+\put(282,48){\line(2,-1){34}}
+\put(214,14){\line(1,0){68}}
+\put(282,14){\line(2,1){34}}
+\put(48,48){\circle*{4.5}}\put(48,58){\makebox(0,0){$z$}}
+\put(92,48){\circle*{4.5}}\put(92,58){\makebox(0,0){$a$}}
+\put(48,14){\circle*{4.5}}\put(48,4){\makebox(0,0){$w$}}
+\put(92,14){\circle*{4.5}}\put(92,4){\makebox(0,0){$b$}}
+\put(14,31){\circle*{4.5}}\put(4,31){\makebox(0,0){$x$}}
+\put(126,31){\circle*{4.5}}\put(136,31){\makebox(0,0){$y$}}
+\put(214,48){\circle*{4.5}}\put(214,58){\makebox(0,0){$z$}}
+\put(248,48){\circle*{4.5}}\put(248,58){\makebox(0,0){$a$}}
+\put(282,48){\circle*{4.5}}\put(282,58){\makebox(0,0){$w$}}
+\put(214,14){\circle*{4.5}}\put(214,4){\makebox(0,0){$v$}}
+\put(248,14){\circle*{4.5}}\put(248,4){\makebox(0,0){$h$}}
+\put(282,14){\circle*{4.5}}\put(282,4){\makebox(0,0){$u$}}
+\put(180,31){\circle*{4.5}}\put(170,31){\makebox(0,0){$x$}}
+\put(316,31){\circle*{4.5}}\put(326,31){\makebox(0,0){$b$}}
+\end{picture}
+\caption{Two ways to read a cycle. The thin and bold arcs between
+the neighbors of $x$ have lengths two and four on the left, two
+and six on the right. Cutting instead at $x$ and its opposite vertex
+gives two paths of equal length.}
+\label{fig:cycles}
+\end{figure}
+
+Throughout, paths are simple and their lengths count edges. We count
+a path from $u$ to $v$ as an ordered sequence starting at $u$.
+All logarithms are natural.
+
+Section~\ref{sec:upper} proves the upper bound at length four.
+Section~\ref{sec:six} treats length six, where combining two paths
+creates new subpaths that require separate control.
+Section~\ref{sec:lower} gives both lower bounds, and
+Section~\ref{sec:questions} states the remaining questions.
+Appendix~\ref{sec:lean} describes the Lean formalization of the
+projection lemma (Lemma~\ref{lem:project}).
+
+\section{An upper bound for paths of length four}\label{sec:upper}
+
+We first find a dense bipartite subgraph in which pairs on one side
+have bounded codegree. Then many two-edge paths with endpoints on
+the other side have a unique middle vertex. This uniqueness makes
+the six-cycle count in Figure~\ref{fig:cycles} effective.
+
+\subsection{Choosing a side}
+
+Throughout this section $G$ is a bipartite $\Th_{4,t}$-free graph,
+$t\ge2$. We write $d(u)=|N(u)|$ and $c(u,v)=|N(u)\cap N(v)|$.
+Vertices on opposite sides form a \emph{rich} pair if at least
+$4t$ internally disjoint three-edge paths join them.
+
+\begin{lemma}\label{lem:rich}
+If $u\ne v$ are on the same side, fewer than $t$ neighbors of $v$ form rich pairs with $u$. Moreover,
+\[
+ \sum_{\substack{v\ne u\\ c(u,v)>4t}}c(u,v)\le6t\,d(u).
+\]
+\end{lemma}
+\begin{proof}
+Given $t$ such neighbors of $v$, join $u$ to each in turn using a three-edge path. We can avoid $v$, the other prescribed neighbors and all earlier internal vertices, since fewer than $4t$ vertices are forbidden and the candidate paths to each neighbor are internally disjoint. Appending the edges to $v$ gives a contradiction.
+
+Let $H$ consist of the vertices in the sum. A vertex $a\in N(u)$
+adjacent to $4t$ vertices $v_i$ of $H$ forms a rich pair with $u$.
+Indeed, choose distinct $p_i\in N(u)\cap N(v_i)$ avoiding $a$.
+Each choice has at least $4t+1$ candidates and at most $4t$ exclusions.
+The paths $u,p_i,v_i,a$ have disjoint interiors. Now count edges
+between $N(u)$ and $H$. The neighbors of $u$ that are not rich with
+$u$ each contribute at most $4t$ edges. The rich ones contribute
+fewer than $t$ edges per vertex of $H$ by the first assertion.
+Thus the sum $S$ satisfies
+\[
+ S\le 4t\, d(u)+t|H|\le 4t\, d(u)+S/4
+\]
+as required.
+\end{proof}
+
+
+\begin{lemma}\label{lem:side}
+There is a subgraph with at least a third of the edges of $G$ and sides $X,Y$ in which
+\begin{equation}\label{eq:side}
+ c(x,a)\le L=200t^2\quad (x,a\in X,\ x\ne a).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Call a pair of distinct vertices heavy if its codegree in $G$ exceeds $L$. For each ordered heavy pair $u,u'$, form a graph on $N(u)$ whose edges are the heavy pairs $v,w$ with at least one member, say $v$, adjacent to $u'$. A matching of size $t$ gives paths
+\[
+ u,w,z,v,u'
+\]
+by choosing a different common neighbor $z$ of $v,w$ for each edge, avoiding $u,u'$. Hence the vertices of a maximal matching cover all edges and there are fewer than $2t$ such vertices. Mark the edges from $u$ to those vertices for deletion.
+
+By Lemma~\ref{lem:rich}, $u$ belongs to at most $6t\,d(u)/L$ ordered heavy pairs as first vertex. In total we mark at most $24t^2 e(G)/L$ edges. Delete them all. For a surviving edge $uv$, the following two events cannot occur together.
+\begin{itemize}
+\item Some surviving neighbor $u'$ of $v$ forms a heavy pair with $u$.
+\item Some surviving neighbor $w$ of $u$ forms a heavy pair with $v$.
+\end{itemize}
+Indeed, if both events held, $vw$ would be an edge of the auxiliary
+graph for $(u,u')$. Its cover contains $v$ or $w$, so $uv$ or $uw$
+would have been deleted.
+
+Reversing the orientation exchanges the two events. Thus for one
+naming of the sides at least half the surviving edges $uv$, $u\in X$,
+avoid the first event. Keep just these edges. This retains at least
+$(1-24/200)e(G)/2$ edges. No two vertices of $X$ sharing a neighbor
+are heavy, giving~\eqref{eq:side}.
+\end{proof}
+
+
+\subsection{Two edges at a time}
+
+We now work in a subgraph $G$ satisfying~\eqref{eq:side}, with
+minimum degree at least an integer $d\ge CtL$ for a sufficiently large
+absolute $C$. Put $e=e(G)$. Degrees, codegrees and rich pairs refer to
+this subgraph.
+
+For each $x\in X$ fix a partition of $N(x)$ into \emph{blocks} of
+sizes between $d$ and $2d$. Take groups of size $d$ and add any
+remainder to the last group. A path passing through $x$ must use two
+vertices in the same block there. Once one incident edge is known,
+this leaves at most $2d$ extensions, even at a vertex of very high
+degree. We always test disjointness at the original vertices.
+
+\begin{lemma}\label{lem:shadow}
+For any block $S$ at $x$, all but at most $|S|/10$ vertices $z\in S$ have at least $d/2$ choices of $y\in S\setminus\{z\}$ with $c(z,y)=1$.
+\end{lemma}
+\begin{proof}
+Set $D=|S|$. Join members of $S$ when they have another common
+neighbor besides $x$, and color their edge by one such neighbor.
+All edges of color $a$ lie on $N(x)\cap N(a)$, a set of size at
+most $L$. At a vertex of degree $h$ there are at least $h(h-L)$
+ordered two-edge paths with different colors. If the graph has
+$E$ edges, Cauchy--Schwarz therefore gives at least
+$4E^2/D-2LE$ such paths.
+
+A path $z,w,y$ of colors $a,c$ gives the four-edge path $z,a,w,c,y$. For fixed $z,y$, take a maximal internally disjoint family of the latter paths. Each member meets internally at most $4L+1$ candidates, counting itself. Its middle vertex accounts for at most one, and its two colors each occur in at most $L$ ways at either end. It follows that
+\[
+ 4E^2/D-2LE \le (4L+1)tD^2,
+ \qquad E=O(LD+\sqrt{tL}\,D^{3/2}).
+\]
+Thus $2E$ is at most $D^2/40$ for large $C$. Each exceptional $z$ in the statement contributes at least $D-1-d/2\ge D/4$ to this degree sum.
+\end{proof}
+
+
+\subsection{Counting six-cycles}
+
+Fix $x\in X$, a block $S$ at $x$, and $y\in Y$. Let $m=m(x,S,y)$ count the three-edge paths
+\begin{equation}\label{eq:link}
+ x,z,a,y \quad\text{with}\quad z\in S,\quad
+ z,y\text{ in the same block at }a,\quad c(x,a)\le4t,\quad c(z,y)=1.
+\end{equation}
+We want to keep only triples $(x,S,y)$ with $m=O(t)$. To bound
+the loss, pair two paths with disjoint interiors. Their six-cycle
+has a two-edge arc through $x$ using a single block and a four-edge
+arc of the length forbidden in a theta, as on the left of
+Figure~\ref{fig:cycles}.
+
+\begin{lemma}\label{lem:switch}
+We have
+\[
+ \sum_{x,S,y:\ m>20t}m=O(tLde).
+\]
+\end{lemma}
+\begin{proof}
+Consider ordered pairs of paths $x,z,a,y$ and $x,w,b,y$ in~\eqref{eq:link}. Whenever $m>20t$, at least $m^2/2$ pairs satisfy
+\begin{equation}\label{eq:pair}
+ z\ne w,\quad a\ne b,\quad (z,b)\text{ and }(w,a)\text{ are not rich}.
+\end{equation}
+Indeed, $z$ determines the first path since $c(z,y)=1$, and a given $a$ occurs at most $4t$ times. Equalities therefore cost at most $(4t+1)m$ pairs. With the second path fixed, $b\ne x$, so fewer than $t$ choices of $z\in N(x)$ are rich with $b$ by Lemma~\ref{lem:rich}. With the first path fixed, the same bound applies to $w$ rich with $a$. These two exclusions cost at most $2tm$ pairs in total.
+
+Read the cycle formed by each retained pair as
+\begin{equation}\label{eq:switch}
+ z,x,w \qquad\text{and}\qquad z,a,y,b,w .
+\end{equation}
+The two arcs in~\eqref{eq:switch} recover the ordered pair and
+the block $S$. There are at most $2de$ choices of the short arc
+since $w$ lies in the block containing $z$ at $x$.
+
+For fixed $z,w$ the long arc has $O(t^2 L)$ possibilities. First
+fix an internal vertex in a specified position. Fixing $y$ leaves
+at most one path because $c(z,y)=c(w,y)=1$. Fixing $a$ leaves a
+family of three-edge paths from $a$ to $w$. By~\eqref{eq:pair}, a
+maximal internally disjoint subfamily has fewer than $4t$ members.
+Every candidate meets one of these members internally. Fixing $y$
+determines $b$, and fixing $b$ leaves at most $L$ choices for $y$
+since $c(a,b)\le L$. Thus there are at most $8tL$ completions for
+fixed $a$, and likewise for fixed $b$.
+
+Now take a maximal internally disjoint family of the four-edge paths
+from $z$ to $w$. Each of its fewer than $t$ members blocks at most
+$32tL+1$ paths, allowing both positions for each vertex of $X$.
+Here and below maximal families are taken within the paths satisfying
+the restrictions.
+
+Consequently $\sum_{m>20t}m^2=O(t^2 Lde)$. Dividing by $20t$ gives the result.
+\end{proof}
+
+
+\subsection{Completing the count}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:four}]
+Let the original graph have $n$ vertices and $e_0$ edges. Take a
+bipartite subgraph with at least half the edges. After
+Lemma~\ref{lem:side}, prune vertices of degree less than
+$d=\lfloor e_0/(12n)\rfloor$ until none remain. The graph left has
+$e\ge e_0/12$ edges. We may assume $d\ge CtL$, since otherwise
+$e_0=O(t^3 n)$. In particular $d\ge e_0/(24n)$.
+
+Call $xz$ with $x\in X$ and $z\in Y$ usable if $z$ has the $d/2$ choices in Lemma~\ref{lem:shadow} in its block at $x$. At least $9e/10$ edges are usable. Writing $h_z$ for the number at $z$, we have
+\[
+ \sum_{z\in Y} h_z(h_z-1)\ \ge\
+ \frac{(9e/10)^2}{|Y|}-e=\Omega(de),
+\]
+since $d|Y|\le e$. Of these ordered paths $x,z,a$ discard the ones with $c(x,a)>4t$. This costs at most $6te$ by Lemma~\ref{lem:rich}. Extend each remaining path to
+\[
+ p,x,z,a,y
+\]
+by choosing $p$ at $x$ and $y$ at $a$ as in Lemma~\ref{lem:shadow}.
+If $p=y$, then $x,a$ would both be common neighbors of $z,p$,
+contrary to $c(z,p)=1$. We have $\Omega(d^3e)$ paths. The triples
+counting their three-edge subpaths in~\eqref{eq:link} are $(x,S,y)$
+and $(a,S',p)$, where $S,S'$ are the blocks of $z$ at $x,a$,
+respectively.
+
+Discard each path for which either count exceeds $20t$. Each three-edge path so counted extends in at most $2d$ ways at its $X$-end. Lemma~\ref{lem:switch} bounds the loss by $O(tLd^2 e)$, leaving $\Omega(d^3e)$ paths for large $C$.
+
+Finally fix $p,y$. Specifying the middle $z$ determines $x,a$ by the two codegrees equal to one. Specifying $x$ determines $S$ through $p$, leaving at most $20t$ paths. Specifying $a$ gives the same bound through $y$. An internal vertex of $X$ may occur in either position. Thus a maximal internally disjoint family of fewer than $t$ paths accounts for at most $t(80t+1)$ paths. It follows that
+\[
+  e_0^4/n^3=O(d^3e)=O(t^2 n^2).
+\]
+This gives the claimed upper bound. Take
+$A\ge\max\{A_4,t_4/\log 2\}$. Then $n\ge2$ and $t\ge A\log n$
+ensure that the second bound in Theorem~\ref{thm:lower} applies.
+It matches the upper bound for $t\le n^{1/10}$ because
+$t^3n\le\sqrt t\,n^{5/4}$ in this range.
+\end{proof}
+
+\section{Six-edge paths}\label{sec:six}
+
+The goal is to save one power of $t$ in the number of six-edge
+paths per pair of endpoints. The crucial step is to control paths
+of length four. On the right of Figure~\ref{fig:cycles}, two such
+paths give a two-edge arc and a six-edge arc. A segment of the
+longer arc crossing the join at $b$ may escape all the restrictions
+on the two original paths. We count these segments separately.
+
+\subsection{Rich pairs at several lengths}
+
+Throughout this section $G$ is a bipartite $\Th_{6,t}$-free graph
+and $t\ge2$. Retain the notation $d(u)$ and $c(u,v)$ for degrees
+and codegrees. Put $B_j=10^{8-j}$ for $2\le j\le5$ and $B_6=1$.
+Write $R_j(u,v)$ if $u,v$ are distinct and at least $B_jt$ internally
+disjoint $j$-edge paths join them. Let $R_j(u)$ be the set of such
+$v$. In particular $R_6(u)$ is empty.
+
+\begin{lemma}\label{lem:reach}
+For $2\le j\le5$ the following assertions hold.
+\begin{enumerate}
+\item If $u\ne v$ and $R_{j+1}(u,v)$ fails, then
+$|N(v)\cap R_j(u)|<B_{j+1}t$.
+\item For any set $W$ in the part opposite $R_j(u)$, there are at most
+$100t(|R_j(u)|+|W|)$ edges between these sets.
+\end{enumerate}
+Consequently $\sum_{v\in R_2(u)} c(u,v)\le200t\,d(u)$.
+\end{lemma}
+\begin{proof}
+Suppose $v$ has $B_{j+1}t$ neighbors in $R_j(u)$. Join them in turn
+to $u$ by $j$-edge paths, avoiding $v$, the other prescribed neighbors
+and all earlier interiors. At each step at most
+$1+j(B_{j+1}t-1)<6B_{j+1}t\le B_jt$ vertices are forbidden.
+Appending the edges to $v$ proves $R_{j+1}(u,v)$.
+
+For the second assertion, a counterexample contains a subgraph of
+minimum degree greater than $100t$, by successively removing vertices
+of smaller or equal degree. Both sides have more than $100t$ vertices,
+so choose $b\ne u$ on the same side as $u$. From $b$ grow $t$ paths
+of length $6-j$ in this subgraph with no other common vertices,
+avoiding $u$. Their last vertices lie in $R_j(u)$ by parity.
+Join these vertices in turn to $u$ by $j$-edge paths avoiding the
+chosen paths except for the required endpoint and avoiding earlier
+interiors. At most $5t+1$ vertices are excluded at any step, and
+$B_j\ge1000$. This produces the forbidden theta.
+
+Apply the second assertion with $j=2$, $W=N(u)$. The left side is the sum in the lemma and is at least $B_2t |R_2(u)|$. Absorbing the term $100t|R_2(u)|$ proves the bound.
+\end{proof}
+
+We first treat a graph on $N$ vertices with minimum degree $d$ and
+maximum degree at most $Kd$ for a fixed $K\ge1$. We may suppose
+$d\ge C_Kt^3$. The following version of Lemma~\ref{lem:side} lets
+us choose the codegree threshold later without decreasing the
+fraction of edges that we retain.
+
+\begin{claim}\label{cl:side6}
+Let $\Lambda\ge B_2$ and set $L=\Lambda t^2$. There is a subgraph
+with parts $X,Y$, at least $Nd/32$ edges, minimum degree at least
+$d/32$ and $c(x,a)\le L$ for all distinct $x,a\in X$.
+\end{claim}
+\begin{proof}
+Call a pair of distinct vertices heavy if its codegree exceeds $L$.
+For each ordered heavy pair $(v,v')$, consider paths of two heavy
+pairs in $N(v)$ with one endpoint in $N(v')$. If $t$ such paths
+are vertex-disjoint, replace each heavy pair by a two-edge path
+through a fresh common neighbor, avoiding $v,v'$. This is possible
+since $L>2t+2$. Joining the ends to $v$ and $v'$ gives a forbidden
+theta. Thus a maximal disjoint family supplies fewer than $3t$
+vertices meeting all these paths. Mark their edges to $v$.
+
+By Lemma~\ref{lem:reach}, $v$ has at most $200t\,d(v)/L$ heavy
+partners. Removing all marked edges costs at most
+$1200t^2 e(G)/L\le e(G)/2$. Write $N_s$ for the surviving
+neighborhoods. Say that $vw$ is good from $v$ if $v$ starts no
+two-edge path of heavy pairs inside $N_s(w)$.
+
+Suppose $vw$ survives and $v$ has a heavy partner $v'$ in $N_s(w)$.
+Then a path $w,w_2,w_3$ of heavy pairs in $N_s(v)$ would have met
+the cover for $(v,v')$, since $w\in N(v')$. One of $vw,vw_2,vw_3$
+would have been removed. So $vw$ is good from $w$. If there is no
+such partner, it is good from $v$.
+
+Choose the naming of the parts that keeps at least half the surviving
+edges when we require goodness from $X$. Heavy pairs among the kept
+neighbors of each $y\in Y$ form a matching. Drop one endpoint of
+each pair from that neighborhood, retaining at least half its edges.
+No heavy pair in $X$ now shares a neighbor. At least
+$e(G)/8\ge Nd/16$ edges remain. Pruning vertices of degree below
+$d/32$ costs at most $Nd/32$ more.
+\end{proof}
+
+From now on $G$ denotes this subgraph. It has at most $N$ vertices
+and degrees between $d/32$ and $Kd$. Recompute all relations,
+including heaviness, in this graph.
+
+
+\subsection{Removing exceptional paths}\label{subsec:discard}
+
+Unless indicated otherwise, the implied constants in this section
+may depend on $K$. We count oriented paths and impose each restriction
+in both directions. Whenever we discard a path, we also discard every
+longer path containing it as a segment. The underlying graph stays fixed.
+
+By Claim~\ref{cl:side6} there are at least $2e(G)\ge Nd/16$ choices
+for the first oriented edge. Each of the next five extensions has
+at least $d/32-6$ choices avoiding earlier vertices. Thus there are
+initially $\Omega(Nd^6)$ simple six-edge paths. Each path of length $j\le5$ occurs
+in at most $12(Kd)^{6-j}$ six-edge paths. We impose a fixed number
+of restrictions. Spending at most $\eta Nd^j$ paths of length $j$
+per restriction therefore leaves $\Omega(Nd^6)$ six-edge paths if
+$\eta$ is small enough in terms of $K$.
+
+The choices of constants are made in the order
+\[
+ K,\quad \eta\ \text{small},\quad \alpha\ \text{small},\quad
+ A_*,\Lambda\ \text{large},\quad C_K\ \text{large}.
+\]
+Here $\alpha$ controls an auxiliary graph below and $A_*t$ bounds
+the number of heavy partners at a retained edge. The absolute
+fractions in Claim~\ref{cl:side6} allow us to fix $\eta$ before
+choosing $\Lambda$. No choice depends on $d,t$ or $N$.
+
+Let $\mu_j$ be the largest number of remaining $j$-edge paths with any given ordered endpoints, with $\mu_1=1$. When $R_j$ fails at the endpoints, a maximal internally disjoint family has fewer than $B_jt$ members. Its internal vertices meet every such path. Fixing a vertex at position $i$ leaves at most $\mu_i\mu_{j-i}$ choices. Thus, after discarding paths whose endpoints satisfy $R_j$,
+\begin{equation}\label{eq:recur}
+ \mu_j=O\left(t\max_{1\le i<j}\mu_i\mu_{j-i}\right).
+\end{equation}
+The same argument applies to any family for which the two segments have the indicated multiplicity bounds.
+
+For the cost of this deletion fix $u$ and let $W$ be the vertices
+reachable from $u$ by a walk of length $j-1$. Each vertex of $R_j(u)$
+has at least $B_jt$ neighbors in $W$. For $2\le j\le5$,
+Lemma~\ref{lem:reach} and $B_j\ge1000$ therefore give
+\[
+ e(W,R_j(u))\le100t\bigl(|W|+|R_j(u)|\bigr)
+ \le100t|W|+\tfrac1{10} e(W,R_j(u)).
+\]
+Since $|W|\le(Kd)^{j-1}$, there are $O(td^{j-1})$ possible last
+edges. Each ends at most $\mu_{j-1}$ remaining paths from $u$.
+The total cost is
+\begin{equation}\label{eq:cost}
+ O(Ntd^{j-1}\mu_{j-1}).
+\end{equation}
+Do this successively for $j=2,3,4$. By~\eqref{eq:recur}, $\mu_j=O(t^{j-1})$ at this stage, so~\eqref{eq:cost} fits the budget for $d\ge C_Kt^3$. We postpone $j=5$ until $\mu_4$ is smaller. Also discard three-edge paths whose endpoints satisfy $R_5$. Given the first two edges, the first part of Lemma~\ref{lem:reach} with $j=5$ gives fewer than $t$ choices for the last edge, so this costs $O(tNd^2)$.
+
+We next show that almost all two-edge paths with a second choice
+of middle vertex have a heavy pair of possible middle vertices.
+Fix a center $z$ in either part. On $N(z)$ join $x,a$ if they have
+a common neighbor $z'\ne z$ with $c(z,z')\le L$. Color $xa$ by one
+such $z'$. As in Lemma~\ref{lem:shadow}, each color has maximum
+degree at most $L$.
+
+This graph has fewer than $\alpha d^2$ edges if
+$d\ge C(K,\alpha)tL$. Otherwise a subgraph of minimum degree
+$\Omega_{K,\alpha}(d)$ supplies $\Omega_{K,\alpha}(d^4)$ three-edge
+paths with distinct colors. At each step avoid the earlier vertices
+and the at most two earlier colors. Some fixed endpoints support
+$\Omega_{K,\alpha}(d^2)$ such paths. Inserting the colors between
+successive vertices gives six-edge paths in $G$.
+
+For these endpoints, specifying an interior vertex of the auxiliary
+path leaves $O_K(d)$ choices. Specifying a color leaves $O_K(Ld)$
+choices. Even for the middle edge we can choose its first end in
+at most $Kd$ ways and its second in at most $L$. A maximal internally
+disjoint family of fewer than $t$ six-edge paths could therefore
+account for only $O_K(tLd)$ paths, a contradiction.
+
+Discard the two-edge paths corresponding to all the auxiliary
+edges. This costs at most $2\alpha Nd^2$. If $z\in X$, every other
+center $z'$ already satisfies $c(z,z')\le L$. The remaining paths
+therefore satisfy
+\begin{equation}\label{eq:duplicate}
+\begin{aligned}
+ &z,a,y\quad (z,y\in Y) &&\Longrightarrow\ c(z,y)=1,\\
+ &x,z,a\quad (x,a\in X),\ c(x,a)>1
+ &&\Longrightarrow\ \text{some } z'\in N(x)\cap N(a)\text{ is heavy with }z .
+\end{aligned}
+\end{equation}
+Call paths of the second kind \emph{duplicated}. Finally discard
+edges $bz$ with $b\in X$ for which more than $A_*t$ neighbors of
+$b$ are heavy with $z$. Summing these counts over the edges gives
+$O(tNd)$ by the last assertion of Lemma~\ref{lem:reach}, since an
+ordered heavy pair contributes its codegree. Thus we discard
+$O(Nd/A_*)$ edges.
+
+
+\subsection{A linear bound for three-edge paths}
+
+For every ordered heavy pair $z,z'\in Y$, take a set $F=F(z,z')$ of at most $5t$ internal vertices meeting all six-edge paths from $z$ to $z'$. The internal vertices of a maximal internally disjoint family suffice. There are $O(tNd/L)$ ordered heavy pairs by Lemma~\ref{lem:reach}.
+
+For each duplicated path $x,z,a$ fix one witness $z'$ from~\eqref{eq:duplicate}, using the same choice for the reverse path.
+Put $F=F(z,z')$. Discard the path if $x$ or $a$ belongs to $F$.
+This costs $O(td)$ per ordered heavy pair and $O(Nd^2/\Lambda)$
+in all. For every remaining duplicated path we have
+\begin{equation}\label{eq:fourfail}
+  R_4(x,a)\ \text{fails}.
+\end{equation}
+Indeed, if $R_4(x,a)$ held, then $B_4t>|F|+2$ would give a
+four-edge path from $x$ to $a$ avoiding $F,z,z'$. Extending at
+both ends would give a six-edge path from $z$ to $z'$ missing
+$F$ internally.
+
+Consider three-edge paths $x,z,a,y$ starting with this duplicated
+path. Discard them if $y\in F$ or $y$ has a neighbor in $F$. For
+fixed $z,z'$ there are $O(td)$ choices of $y$, each determining $a$
+since $c(z,y)=1$. The choice of $x$ costs at most $Kd$. This gives
+$O(td^2)$ paths per heavy pair and $O(Nd^3/\Lambda)$ in all.
+Choose $\Lambda$ large enough for both losses before fixing $C_K$.
+
+\begin{lemma}\label{lem:three}
+The remaining three-edge paths have $\mu_3=O(t)$ with an absolute
+constant. The remaining four-edge paths between any two vertices
+in $Y$ number $O(t^2)$.
+\end{lemma}
+\begin{proof}
+Fix endpoints $x\in X,y\in Y$. If there is no duplicated start, then $z$ and $a$ each determine the path $x,z,a,y$. Such paths are internally disjoint and $R_3(x,y)$ fails.
+
+Otherwise fix one with a duplicated start. Of the paths $x,w,b,y$, at most $5t+2$ have $w\in F\cup\{z,z'\}$, since $w$ determines $b$. At most $B_2t$ have $b=a$, since $R_2(x,a)$ fails. Any other choice gives the path
+\[
+ z,x,w,b,y,a,z'
+\]
+avoiding $F$ internally. Indeed $b\notin F$ by our restriction at
+$y$, and $y\ne z'$ since otherwise $z,y$ would share both $x,a$.
+This contradicts the choice of $F$. Thus
+$\mu_3\le\max\{B_3t,(B_2+5)t+2\}$.
+
+For the second assertion apply~\eqref{eq:recur}. At the middle position both two-edge paths have endpoints in $Y$, so each has multiplicity one by~\eqref{eq:duplicate}. At the other positions use the first assertion.
+\end{proof}
+
+
+\subsection{Switching on eight vertices}
+
+\begin{lemma}\label{lem:fourclean}
+After discarding at most $\eta Nd^4$ further four-edge paths, we have $\mu_4=O(t^2)$.
+\end{lemma}
+\begin{proof}
+It remains to handle endpoints $x,b\in X$. Write the paths as $x,z,a,w,b$. Those for which $c(x,a)=1$ or $c(a,b)=1$ already number $O(t^2)$. In fact a prescribed middle vertex leaves at most $B_2 t$ choices, and the other positions use Lemma~\ref{lem:three}. Use a maximal internally disjoint family as in~\eqref{eq:recur}.
+
+Let $m=m(x,b)$ count the remaining paths with both two-edge halves duplicated. For each ordered pair of these paths
+\[
+ P=x,z,a,w,b,\qquad Q=x,v,h,u,b
+\]
+we read the eight-cycle, when the interiors are disjoint, as on the
+right of Figure~\ref{fig:cycles},
+\begin{equation}\label{eq:8}
+ z,x,v \qquad\text{and}\qquad z,a,w,b,u,h,v .
+\end{equation}
+Discard pairs with intersecting interiors. This costs $O(t^2m)$ pairs for fixed $x,b$, since prescribing $h$ leaves at most $(B_2t)^2$ choices, and prescribing $v$ or $u$ leaves $O(t)$ by Lemma~\ref{lem:three}.
+
+The second path in~\eqref{eq:8} may have subpaths across $b$ that were never subject to the earlier restrictions. We first discard pairs satisfying any condition in the left column below. Each row costs $O(t^2m)$ pairs.
+\[
+\begin{array}{c|l}
+ \text{condition}& \text{bound with one path fixed}\\ \hline
+ c(w,u)>L & P\text{ fixed, at most }A_*t\text{ choices of }u\text{ at }b\\
+ R_3(a,u) & P\text{ fixed, } O(t)\text{ choices of }u\text{ since }R_4(a,b)\text{ fails}\\
+ R_4(z,u) & P\text{ fixed, } O(t)\text{ choices of }u\text{ since }R_5(z,b)\text{ fails}\\
+ R_5(z,h) & Q\text{ fixed, } O(t)\text{ choices of }z\text{ since }h\ne x\\
+ R_5(a,v) & P\text{ fixed, } O(t)\text{ choices of }v\text{ since }a\ne x
+\end{array}
+\]
+The first row uses the restriction on $bw$, and the remaining rows
+use Lemma~\ref{lem:reach}. In the second row we use~\eqref{eq:fourfail}
+and in the third the extra restriction on three-edge paths.
+Each specified $u,v$ or $z$ leaves $O(t)$ choices by
+Lemma~\ref{lem:three}. In particular the first row costs $O(A_*t^2m)$.
+Interchanging $P,Q$ also excludes $R_3(w,h)$ and $R_4(w,v)$ at the
+same cost.
+
+The central four-edge segment requires a different count. We bound pairs with $R_4(a,h)$ over \emph{all} endpoints at once. Fix $x,z,a$, in $O(Nd^2)$ ways. Consider the edges $hv$ that occur in such pairs. Their graph has matching number less than $t$. Indeed, given a matching of size $t$, join $a$ to each $h$ by a four-edge path using $R_4(a,h)$, then append $h,v,x$. The paths can be chosen greedily avoiding $x$, all other prescribed vertices and earlier interiors, since $B_4t$ disjoint choices are available. This would give a forbidden theta between $a$ and $x$.
+
+For fixed $h$ there are $O(t)$ choices of $v$ since $R_2(x,h)$
+fails. For fixed $v$ there are $O(t)$ choices of $h$ by
+Lemma~\ref{lem:reach} and the exclusion of $R_5(a,v)$. The endpoints
+of a maximal matching therefore cover $O(t^2)$ possible pairs $(h,v)$.
+
+Next choose $w$ in $O(d)$ ways. The endpoints of $w,b,u,h$ fail
+$R_3$. Fixing $b$ leaves at most $B_2t$ choices for $u$, and fixing
+$u$ leaves at most $L$ choices for $b$. A maximal internally disjoint
+family thus bounds the number of these paths by $O(tL)$. Multiplying
+gives a loss of $O(Nd^2\cdot t^2\cdot d\cdot tL)=O(t^5Nd^3)$
+pairs to $R_4(a,h)$.
+
+It remains to count the long arcs. Their segments inherit different
+bounds according to their positions. Write
+\[
+ (s_0,\ldots,s_6)=(z,a,w,b,u,h,v).
+\]
+For $0\le p<q\le6$ let $\mathcal S_{p,q}$ consist of the \emph{distinct}
+segments $(s_p,\ldots,s_q)$ that occur in those positions among all
+surviving pairs. Let $\nu_{p,q}$ be the largest number in this family
+with prescribed ordered endpoints. In particular $\nu_{p,p+1}\le1$.
+For length two the bound is $B_2t$ except for $w,b,u$, at positions
+$[2,4]$, where the first row gives $\nu_{2,4}\le L$.
+
+All segments of lengths three through five fail the corresponding
+rich relation. Those contained in one original path do so by the
+earlier restrictions. For segments crossing $b$ this follows from the
+table, its reversal and the separate count for $a,h$. For length six
+use the forbidden theta. Thus for $q-p\ge3$ the maximal-family
+argument of~\eqref{eq:recur} gives
+\[
+ \nu_{p,q}=O\left(t\max_{p<i<q}\nu_{p,i}\nu_{i,q}\right).
+\]
+Indeed, once a blocking vertex and its position $i$ in the candidate
+are known, the two pieces belong to the corresponding shorter
+families. At most one of the two intervals can contain $[2,4]$.
+Induction gives $O(t^{q-p-1})$ if $[p,q]$ does not contain $[2,4]$
+and $O(t^{q-p})$ otherwise. In particular $\nu_{0,6}=O(t^6)$.
+There are $O(Nd^2)$ choices for $z,x,v$. Together the two arcs
+recover the ordered pair $P,Q$ uniquely.
+
+For a sufficiently large threshold $T$ depending on $K$ and the
+chosen loss budget, in particular through $A_*$, this proves
+\[
+ \sum_{m>Tt^2}m^2
+ \le O(t^2)\sum_{m>Tt^2}m+O(t^5Nd^3+t^6Nd^2).
+\]
+Absorb the first term and divide by $Tt^2$. The number of paths in
+these large classes is $O(t^3Nd^3+t^4Nd^2)$, within the budget for
+$d\ge C_Kt^3$ with $C_K$ sufficiently large. Discard them.
+\end{proof}
+
+\subsection{Returning to the original graph}
+
+\begin{proposition}\label{prop:bounded}
+For each $K\ge1$ there is a constant $C_K$ with the following
+property. Let a bipartite $\Th_{6,t}$-free graph on $N$ vertices
+have minimum degree $d\ge C_Kt^3$ and maximum degree at most $Kd$.
+Then $d=O_K(t^{2/3}N^{1/6})$.
+\end{proposition}
+\begin{proof}
+Apply Claim~\ref{cl:side6} and the path restrictions above, with the
+constants chosen as in Section~\ref{subsec:discard}. By
+Lemma~\ref{lem:fourclean}, $\mu_4=O(t^2)$. Formula~\eqref{eq:cost}
+now allows us to discard five-edge paths whose endpoints satisfy
+$R_5$, at a cost of $O(t^3Nd^4)$. Applying~\eqref{eq:recur} at
+lengths five and six gives
+\[
+ \mu_5=O(t^3),\qquad \mu_6=O(t^4).
+\]
+At least $\Omega(Nd^6)$ six-edge paths remain, distributed among at
+most $N^2$ ordered pairs. Thus $Nd^6=O(N^2t^4)$, as claimed.
+\end{proof}
+
+We give the degree reduction explicitly to track its loss in $n$.
+For more general regularization results, including bipartite
+versions, see Jiang and Longbrake~\cite{JL}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:six}]
+We can assume the graph has an edge. Take a bipartite subgraph
+retaining at least half the edges. Write $D_0$ for its average
+degree. During the iteration below, write $D$ for the current
+average degree and $m$ for the current number of vertices.
+Fix an integer $J$ so large that $J/3\ge6^{90}$.
+
+Let $H$ be the set of vertices of degree greater than $JD$.
+If at least half the edges meet $H$, keep $H$ and a uniformly
+random set of $\lceil m/J\rceil$ other vertices. This is possible
+because $|H|<m/J$, so $H\ne\varnothing$ implies $m>J$ and
+$m-|H|\ge\lceil m/J\rceil$.
+Each edge meeting $H$ survives with probability at least $1/J$.
+Thus some induced subgraph retains at least a $1/(2J)$ fraction
+of the edges on at most $3m/J$ vertices.
+
+Replace the graph by that subgraph and repeat. At each step the
+average degree drops by a factor of at most six, so $D/m^{1/6}$
+does not decrease. There are at most $\log_{J/3}n$ steps, whence
+the final $D,m$ satisfy
+\[
+ D_0/n^{1/6}\le D/m^{1/6},\qquad D_0\le n^{1/90}D.
+\]
+Delete the high vertices, then prune vertices of degree less than
+$D/8$ with $D$ fixed at its final value. More than $mD/4$ edges
+survive the first deletion and at most $mD/8$ more are lost.
+The minimum degree $d$ is now at least $D/8$ and the maximum at
+most $8Jd$.
+
+If $d\ge C_{8J}t^3$, Proposition~\ref{prop:bounded} with $N\le m$
+gives $D_0=O(t^{2/3}n^{1/6})$ by the first inequality. Otherwise
+$D_0=O(t^3n^{1/90})$ by the second. This is also
+$O(t^{2/3}n^{1/6})$ since $t^{7/3}\le n^{7/45}$. The original
+average degree was at most $2D_0$.
+\end{proof}
+
+\section{Cloning one side}\label{sec:lower}
+
+To see what can go wrong when we copy both sides, consider the
+graph $G_q$ of Verstra\"ete and Williford~\cite[(1)--(3)]{VW}
+for odd $q$. If $v$ is a vertex, a distinct vertex $w$ is adjacent
+to it when
+\[
+ (w_2,w_3,w_4)=(-v_2+v_1w_1,-v_4+v_1^2w_1,-v_3+v_1w_1^2).
+\]
+Put
+\[
+ v=(0,0,0,1),\quad w_a=(a,0,-1,0),\quad
+ x_a=(1,a,a^2,a+1)\qquad(a\in\mathbb F_q).
+\]
+Direct substitution gives $v\sim w_a\sim x_a$. As $a$ varies,
+the $w_a$ are distinct and so are the $x_a$. None equals $v$,
+and the two sets are disjoint. In particular $x_a=w_b$ would force $a=0$ by the
+second coordinate and then fail in the fourth.
+
+Replace every vertex by $k\ge2$ copies and every edge by all edges
+between the two sets of copies. In this graph $G_q(k)$ the paths
+\[
+ (v,1),\ (w_a,2i-1),\ (x_a,i),\ (w_a,2i),\ (v,2)
+ \quad (a\in\mathbb F_q,\ 1\le i\le\lfloor k/2\rfloor)
+\]
+have disjoint interiors. For $q\ge7$ their number
+$q\lfloor k/2\rfloor$ is at least $2k+1$. This disproves the
+avoidance assertion in~\cite[\S6]{VW}. Theorem~\ref{thm:four}
+also rules out the proposed order $k^{3/4}n^{5/4}$ with a uniform
+positive lower constant as $k$ grows and then $n$ is sufficiently
+large in terms of $k$.
+
+\paragraph{Copying one part.}
+Now let $\ell=2k\ge4$. Start with a bipartite graph $H$ on $X,Y$.
+For a positive integer $r$, make $r$ copies of each vertex of $X$,
+all with its original neighborhood. Leave $Y$ unchanged. In the
+resulting graph $H[r]$ a path projects to a walk that cannot repeat
+a vertex of $Y$. We call a vertex of $Y$ \emph{internal} if it occurs
+on the path and is neither endpoint.
+
+\begin{lemma}\label{lem:project}
+Suppose $H$ has girth greater than $\ell=2k\ge4$. Let $B$ be a
+nonnegative integer. For any two distinct vertices in the same part
+of $H$, suppose every family of paths between them of lengths at most
+$\ell$ with nonempty, pairwise disjoint sets of internal $Y$-vertices
+has size at most $B$. Then at most $B+r$ internally disjoint paths
+of length $\ell$ join any two distinct vertices of $H[r]$.
+\end{lemma}
+\begin{proof}
+Fix two distinct endpoints in $H[r]$ and a family of internally
+disjoint paths of length $\ell$ between them. Both endpoints lie
+in the same part. Project each path to a walk in $H$. Its support
+is a tree since it is connected and has at most $\ell$ edges.
+Between consecutive occurrences of a repeated vertex $x\in X$,
+the walk must have the form $x,y,x$. Indeed a longer return in
+this tree would repeat its first neighbor, a vertex of $Y$.
+Erase these excursions to obtain the unique simple path in the
+support between the projected endpoints, possibly of length zero.
+
+The reduced paths that contain an internal vertex of $Y$ have
+pairwise disjoint sets of such vertices, since projection and
+erasure do not introduce any new ones. In particular these paths
+are distinct. The hypothesis bounds their number by $B$.
+
+There are two exceptional cases. An empty reduced path means the
+endpoints are copies of the same $x$. As $\ell\ge4$, each original
+path then uses an internal copy of $x$. A nonempty reduced path
+without an internal $Y$-vertex has length two and both endpoints
+in $Y$. Its middle vertex is unique by the absence of four-cycles
+in $H$, and each original path of this kind uses a copy of it.
+For fixed endpoints only one exceptional case can occur. Internal
+disjointness allows at most $r$ such paths, giving $B+r$ in total.
+\end{proof}
+
+The starting graphs in our two constructions have unequal parts.
+For upper bounds on theta-free graphs with prescribed part sizes
+see Jiang, Ma and Yepremyan~\cite{JMY}. Our construction also
+requires control of paths of several lengths at once.
+
+\subsection{When the number of paths grows}\label{sec:random}
+
+Assume $t_\ell\le t\le n$ and $t\ge A_\ell\log n$. We take the
+better of two constructions. A complete bipartite graph on $n$
+vertices with smaller part of size $\lfloor t/2\rfloor$ already
+gives $\Omega(tn)$ edges. Every path of length at least four uses
+a vertex of that part internally, so this graph avoids $\Th_{\ell,t}$.
+Put $N=\lfloor n/2\rfloor$. For $t>N^{2/\ell}$ this also gives
+$\Omega_\ell(\sqrt t\,n^{1+1/\ell})$ edges.
+
+For $t\le N^{2/\ell}$ put $r=\lfloor t/4\rfloor$ and
+$m=\lfloor N/t\rfloor\ge1$. Take parts $X,Y$ of sizes $m,N$ and
+include each edge independently with probability
+\[
+ p=\varepsilon\sqrt{t}\,N^{-1+1/\ell},
+\]
+where $\varepsilon>0$ is a sufficiently small constant. The bound
+on $t$ gives $p\le\varepsilon N^{-1+2/\ell}\le1$. We check the
+path condition of Lemma~\ref{lem:project} with $B=\lfloor t/2\rfloor$.
+Recall that the family may mix different lengths.
+
+For two fixed vertices in $X$, a path of length $2j$ has $j$ internal vertices of $Y$. Disjointness on $Y$ makes the paths edge-disjoint. The expected number of individual paths, summed over the relevant lengths, is at most
+\[
+ \sum_{j=1}^{k}m^{j-1}N^jp^{2j}
+ \le t\sum_{j=1}^k\varepsilon^{2j}N^{-1+2j/\ell}\le 2\varepsilon^2 t.
+\]
+For two fixed vertices in $Y$ the first and last edges may be shared. Expose all edges incident with the endpoints first. With probability $1-o(1)$ every vertex of $Y$ has degree at most $D_Y=2\varepsilon N^{1/\ell}$ by the Chernoff bound and a union bound, since the mean is at most $D_Y/2$. For any exposure at the two endpoints with both degrees at most $D_Y$, the conditional expected number of paths of the required kind is at most
+\[
+ \sum_{j=2}^k D_Y^2m^{j-2}N^{j-1}p^{2j-2}
+ \le 4t\sum_{j=2}^k\varepsilon^{2j}N^{-1+2j/\ell}
+ \le 8\varepsilon^4 t.
+\]
+The first and last neighbors are chosen among the exposed neighbors. Every unexposed edge of such a path meets an internal $Y$-vertex, so these edge sets are disjoint across the family.
+
+In either calculation let $\mu$ be the bound on the expected count. The expected number of unordered families of size $b=B+1$ is at most
+$\mu^b/b!\le(\mathrm e\mu/b)^b$ by independence of their required edges, conditional on the exposure in the second case. This is at most $2^{-t/2}$ for small $\varepsilon$. Summing over endpoint pairs, and adding the probability of the degree exception once, proves the path condition with probability $1-o(1)$ for sufficiently large $A_\ell$.
+
+The edge count is concentrated about $M_0=mNp\ge\varepsilon N^{1+1/\ell}/(2\sqrt t)$. The expected number of cycles of length at most $\ell$ is at most
+\[
+ \sum_{j=2}^k(mNp^2)^j\le 2\varepsilon^\ell N
+\]
+for large $N$. Since $M_0\ge\varepsilon N/2$, Markov's inequality bounds the
+probability of more than $M_0/4$ such cycles by
+$16\varepsilon^{\ell-1}$. For small $\varepsilon$ there is a realization satisfying the path condition with at least $3M_0/4$ edges and at most $M_0/4$ such cycles. Delete one edge from every short cycle. Lemma~\ref{lem:project} now applies, and $B+r<t$. Copying $X$ gives at most $N+rm\le n$ vertices and at least
+$rM_0/2=\Omega_\ell(\sqrt t\, n^{1+1/\ell})$ edges. Add isolated vertices to reach $n$.
+
+
+\subsection{A bound uniform down to fixed parameters}\label{sec:layers}
+
+Below the logarithmic range the union bound may fail. We use Bukh's
+random algebraic method~\cite{Bukh}, as developed by Bukh and
+Conlon~\cite{BC} and Conlon~\cite{C}. As in Bukh and Tait~\cite{BT}
+we take several independent graphs. We place them on separate copies
+of one part. Two consecutive edges through an internal vertex in
+that part now share a layer. A path of length $2k$ therefore costs
+at most $k$ choices of layers in addition to the endpoint data.
+
+\begin{lemma}\label{lem:layer}
+For each even $\ell=2k\ge4$ there are positive integers $C_\ell$
+and $q_\ell$ with the following property. For every prime power
+$q\ge q_\ell$ and integer $1\le r\le q^{1/\ell}$, there is a
+bipartite graph with $|X|=q^\ell$, $|Y|=rq^\ell$, at least
+$rq^{\ell+1}/2$ edges and girth greater than $\ell$, in which at
+most $C_\ell r^k$ simple paths of positive even lengths at most
+$\ell$ join any two distinct vertices in the same part.
+\end{lemma}
+\begin{proof}
+Take $X=\mathbb F_q^\ell$ and $Y$ the disjoint union of $r$ copies of $\mathbb F_q^\ell$. In each copy take $\ell-1$ independent uniform random polynomials of total degree at most $\ell s$ in $2\ell$ variables, where $s=4\ell+4$. All copies are independent. Join $x$ to a vertex in a copy if all its polynomials vanish on the coordinate pair. The edge probability is $q^{1-\ell}$, and any $\ell s$ distinct potential edges are independent. Indeed one can interpolate arbitrary values at $h$ distinct points using polynomials of degree at most $h-1$, by multiplying affine linear functions separating each point from the others.
+
+Fix distinct endpoints, a length $2j\le\ell$ and a layer for each
+internal $Y$-vertex. Let $Z$ count simple paths with these data.
+We claim $\mathbb E Z^s=O_\ell(1)$. A term of the moment involves
+at most $\ell s$ distinct edges. For each of the boundedly many
+vertex identification patterns expose the paths in order, counting
+the endpoints as already present. Split each new path at all old
+vertices. A segment of length $h\ge2$ uses only new edges. A segment
+of length one can be an old edge or a new edge between old vertices.
+For a segment of $h$ new edges, the $h-1$ interior vertices are new,
+so the number of assignments times the edge probability is at most
+\[
+ q^{\ell(h-1)}q^{(1-\ell)h}=q^{h-\ell}\le1.
+\]
+An edge already present has no further cost. The layer choices are fixed throughout this calculation.
+
+The finite-field point-count dichotomy of Bukh and
+Conlon~\cite[Lemma~2.7]{BC} gives either $Z=O_\ell(1)$ or $Z\ge q/2$
+for large $q$. Indeed the edge equations define a variety of bounded
+complexity in the internal coordinates. We remove the finite union of
+collision loci for vertices in the same part and layer. The moment
+bound puts the probability of the second alternative at
+$O_\ell(q^{-s})$. There are $O_\ell(q^{2\ell}r^{k+2})$ prescriptions
+including the endpoints. Since $2\ell+(k+2)/\ell<s$, with probability
+$1-o(1)$ all counts are bounded by the same constant. Summing over
+internal layer choices costs at most a factor $r^k$ for each length.
+
+The expected edge count is $rq^{\ell+1}$, with variance at most its mean. The expected number of short cycles is at most
+\[
+ \sum_{j=2}^k r^j q^{2j}=O_\ell(r^k q^\ell)=o(rq^{\ell+1}).
+\]
+Indeed $r^{k-1}/q\le q^{(k-1)/\ell-1}=o(1)$, uniformly in $r$.
+Concentration of the edge count and Markov's inequality therefore
+allow us to delete one edge per short cycle and retain at least half
+the expected number of edges, without increasing any path count.
+\end{proof}
+
+Choose $r=\lfloor c_\ell t^{1/k}\rfloor$ with $c_\ell>0$ small
+enough that $C_\ell r^k+r<t$ for large $t$. For $t\le A_\ell\log n$
+take $q$ the largest power of two with $2rq^\ell\le n$. Then
+$q^\ell\asymp_\ell n/r$ and $r\le q^{1/\ell}$ for all sufficiently
+large $n$ because $r=O_\ell((\log n)^{1/k})$.
+Take the graph of Lemma~\ref{lem:layer} and copy $X$ with
+multiplicity $r$ as in Lemma~\ref{lem:project}, with $B=C_\ell r^k$.
+The resulting graph avoids $\Th_{\ell,t}$. Add isolated vertices
+to reach $n$. The number of edges is at least
+\[
+ \tfrac12 r^2 q^{\ell+1}
+ =\Omega_\ell\bigl(r^{1-1/\ell} n^{1+1/\ell}\bigr)
+ =\Omega_\ell\bigl(t^{2(\ell-1)/\ell^2} n^{1+1/\ell}\bigr).
+\]
+Section~\ref{sec:random} gives the stronger bound in the rest of
+the range. We may take $t_\ell$ large enough that $n\ge t_\ell$
+also guarantees all the size conditions above. This proves
+Theorem~\ref{thm:lower}.
+
+\section{Further questions}\label{sec:questions}
+
+Theorem~\ref{thm:four} leaves open whether the factor $\sqrt t$ holds when $t$ is large and $n$ is arbitrarily large in terms of $t$. Even an improvement on the power $3/8$ in this range would narrow the gap. In the other direction, it would be interesting to replace the term $t^3n$ by $tn$. Together with Theorem~\ref{thm:lower}, this would determine the order for the whole range $A\log n\le t\le n$.
+
+For longer paths the construction suggests asking whether, for every even $\ell\ge4$, there is a $t_\ell$ such that
+\[
+ \ex(n,\Th_{\ell,t})=\Theta_\ell\bigl(\sqrt t\,n^{1+1/\ell}+tn\bigr)
+ \qquad(t_\ell\le t\le n).
+\]
+Even when $\ell=6$, our estimate for the number of five-edge paths permits a factor $t$ more than the analogous argument would need for this upper bound.
+
+\appendix
+\section{The projection lemma in Lean}\label{sec:lean}
+
+The formalization uses Lean~4.34.1 and Mathlib~\cite{Lean,Mathlib}.
+The theorem \texttt{Theta.copy\_bound} proves
+Lemma~\ref{lem:project} for a bipartite incidence relation $A$ on
+two types $X,Y$. All declaration names below are in the namespace
+\texttt{Theta}.
+
+\paragraph{Paths and girth.}
+A starting vertex $x_0\in X$ and a list encode a walk in pairs of edges,
+\[
+ x_0,\quad [(y_1,x_1),\ldots,(y_h,x_h)]
+ \qquad\longleftrightarrow\qquad
+ x_0,y_1,x_1,\ldots,y_h,x_h .
+\]
+The predicate \texttt{walk} checks both incidences of every step and
+the terminal vertex. The predicate \texttt{path} requires distinct
+vertices in each part. A nonempty such path has distinct endpoints
+(\texttt{path\_ne}). The predicate \texttt{girthGT} excludes closed
+walks of this form with $2\le h\le k$ for which $x_1,\ldots,x_h$
+are distinct and $y_1,\ldots,y_h$ are distinct. Since $x_h=x_0$,
+these are precisely the cycles of length at most $2k$.
+
+For endpoints in $Y$, record the two end edges separately. Then
+$h=k-1$ for a path of length $2k$. Alternation places both endpoints
+of an even path in one part, so these representations suffice.
+The bounds \texttt{capX} and \texttt{capY} apply to finite families
+indexed by finite sets of natural numbers. Paths may have different
+lengths. Their lists must be nonempty, which excludes a two-edge
+path with both endpoints in $Y$. Only the internal $Y$-vertices
+must be disjoint across paths. The conclusions \texttt{fromX} and
+\texttt{fromY} require disjoint interiors in both parts.
+
+\paragraph{Projection and erasure.}
+The relation \texttt{clone} replaces $X$ by $X\times\{0,\ldots,r-1\}$.
+Forgetting the copy indices gives a walk in $H$ (\texttt{project\_walk})
+and preserves the full list of $Y$-vertices (\texttt{project\_labels}).
+To see why erasing immediate returns suffices, observe that any later
+$X$-vertex can be reached by a nonempty sublist of steps
+(\texttt{to\_vertex}). If a step to a different $X$-vertex precedes
+a simple path of fewer than $k$ steps avoiding the new $Y$-vertex,
+a later return to the start would give a cycle of length at most
+$2k$ (\texttt{no\_return}).
+
+Thus \texttt{reduce\_spec} gives a simple path by deleting steps
+$x,y,x$. If the reduced list is empty, every visited $X$-vertex was
+the starting vertex. The lemma \texttt{core\_spec} combines projection
+and erasure without increasing length or adding $Y$-vertices.
+Passing to a subfamily and deleting labels preserves separation on
+$Y$ (\texttt{separated\_subfamily}).
+
+\paragraph{Counting the exceptional paths.}
+Nonempty reduced lists contribute at most $B$. For endpoints in
+the copied part, the first $X$-vertex after the start is internal
+since $k\ge2$ (\texttt{head\_internal}). On an empty reduction it lies
+over the projected start. This gives \texttt{copy\_X}. For endpoints
+in $Y$, an empty reduction uses a copy of the unique common neighbor
+(\texttt{common\_unique}), giving \texttt{copy\_Y}. In each case the
+chosen copies are distinct and lie over a single vertex. The counting
+lemma \texttt{split\_count} adds at most $r$ such indices to $B$.
+
+\paragraph{Scope.}
+The archive contains the 14 formal results supporting
+Lemma~\ref{lem:project}. Theorems~\ref{thm:four}--\ref{thm:lower},
+Lemmas~\ref{lem:rich}--\ref{lem:fourclean} and~\ref{lem:layer}, and
+the other upper-bound arguments are proved on paper. The formal
+statements and verification instructions are in
+\texttt{validation/README.md} and the files linked there.
+
+\paragraph{Disclosure.}
+The author used AI in the research, Lean formalization, verification and writing of this work.
+
+\begingroup
+\small\raggedright\urlstyle{same}
+\begin{thebibliography}{99}
+\bibitem{Bukh}
+B.~Bukh, \doi{10.1112/blms/bdv062}{Random algebraic construction of extremal graphs},
+\emph{Bull. Lond. Math. Soc.} \textbf{47} (2015), 939--945.
+\printdoi{10.1112/blms/bdv062}.
+
+\bibitem{BC}
+B.~Bukh and D.~Conlon, \doi{10.4171/JEMS/798}{Rational exponents in extremal graph theory},
+\emph{J. Eur. Math. Soc.} \textbf{20} (2018), 1747--1757.
+\printdoi{10.4171/JEMS/798}.
+
+\bibitem{BT}
+B.~Bukh and M.~Tait, \doi{10.1017/S0963548320000012}{Tur\'an numbers of theta graphs},
+\emph{Combin. Probab. Comput.} \textbf{29} (2020), 495--507.
+\printdoi{10.1017/S0963548320000012}.
+
+\bibitem{C}
+D.~Conlon, \doi{10.1112/blms.12295}{Graphs with few paths of prescribed length between any two vertices},
+\emph{Bull. Lond. Math. Soc.} \textbf{51} (2019), 1015--1021.
+\printdoi{10.1112/blms.12295}.
+
+\bibitem{Lean}
+L.~de~Moura and S.~Ullrich,
+\doi{10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and
+programming language}, in \emph{Automated Deduction---CADE 28},
+Lecture Notes in Computer Science \textbf{12699}, Springer, 2021,
+625--635.
+\printdoi{10.1007/978-3-030-79876-5_37}.
+
+\bibitem{FS}
+R.~J.~Faudree and M.~Simonovits, \doi{10.1007/BF02579343}{On a class of degenerate extremal graph problems},
+\emph{Combinatorica} \textbf{3} (1983), 83--93.
+\printdoi{10.1007/BF02579343}.
+
+\bibitem{F}
+Z.~F\"uredi, \doi{10.1006/jcta.1996.0067}{New asymptotics for bipartite Tur\'an numbers},
+\emph{J. Combin. Theory Ser. A} \textbf{75} (1996), 141--144.
+\printdoi{10.1006/jcta.1996.0067}.
+
+\bibitem{JL}
+T.~Jiang and S.~Longbrake, \doi{10.48550/arXiv.2507.03261}{Regularization and
+asymmetric extremal numbers of subdivisions}, preprint,
+\href{https://arxiv.org/abs/2507.03261v2}{arXiv:2507.03261v2} (2025).
+\printdoi{10.48550/arXiv.2507.03261}.
+
+\bibitem{JMY}
+T.~Jiang, J.~Ma and L.~Yepremyan,
+\doi{10.1017/S0963548321000341}{On Tur\'an exponents of bipartite graphs},
+\emph{Combin. Probab. Comput.} \textbf{31} (2022), 333--344.
+\printdoi{10.1017/S0963548321000341}.
+
+\bibitem{Mathlib}
+The mathlib Community,
+\doi{10.1145/3372885.3373824}{The Lean mathematical library},
+in \emph{Proceedings of the 9th ACM SIGPLAN International Conference
+on Certified Programs and Proofs}, ACM, 2020, 367--381.
+\printdoi{10.1145/3372885.3373824}.
+
+\bibitem{VW}
+J.~Verstra\"ete and J.~Williford,
+\doi{10.1016/j.jctb.2018.05.003}{Graphs without theta subgraphs},
+\emph{J. Combin. Theory Ser. B} \textbf{134} (2019), 76--87.
+\printdoi{10.1016/j.jctb.2018.05.003}.
+
+\end{thebibliography}
+\endgroup
+\end{document}

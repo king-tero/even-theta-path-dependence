@@ -1,0 +1,4 @@
+con-leche: stats: phases: parse 0.0s (index 0.0s), check 0.1s
+con-leche: stats: check pool: 0.126s wall, 64 workers, 4065 records, busy 1.996s (24.7%); tail 0.004s after the last start, 25 busy then, 0.042s worker-time in it (14.9%)
+con-leche: stats: peak RSS 0.21 GiB
+con-leche: accepted 4064 declarations (--verified)

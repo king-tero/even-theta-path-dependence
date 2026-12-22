@@ -1,0 +1,177 @@
+[
+  {
+    "key": "copy_bound",
+    "declaration": "Theta.copy_bound",
+    "statement": "Lemma 11. Replacing every vertex in X by r copies with the original incidences gives at most B + r internally disjoint paths of length 2k between distinct endpoints in either part.",
+    "quote": "The theorem \\texttt{Theta.copy\\_bound} proves\nLemma~\\ref{lem:project} for a bipartite incidence relation $A$ on\ntwo types $X,Y$.",
+    "dependencies": [
+      "copy_x",
+      "copy_y"
+    ],
+    "assumptions": [
+      "A is a bipartite incidence relation, k ≥ 2, B and r natural numbers.",
+      "There are no cycles of length at most 2k. Both capX and capY bound by B the finite families in the base graph with nonempty pairwise disjoint sets of internal Y-vertices, including paths of different lengths up to 2k."
+    ],
+    "background": []
+  },
+  {
+    "key": "copy_x",
+    "declaration": "Theta.copy_X",
+    "statement": "For endpoints in the copied part, the cap on X-endpoint paths in the base graph gives the bound B + r in the copied graph.",
+    "quote": "For endpoints in\nthe copied part, the first $X$-vertex after the start is internal\nsince $k\\ge2$ (\\texttt{head\\_internal}). On an empty reduction it lies\nover the projected start. This gives \\texttt{copy\\_X}.",
+    "dependencies": [
+      "core_spec",
+      "head_internal",
+      "path_ne",
+      "separated_subfamily",
+      "split_count"
+    ],
+    "assumptions": [
+      "k ≥ 2, girth greater than 2k and capX A k B."
+    ],
+    "background": []
+  },
+  {
+    "key": "copy_y",
+    "declaration": "Theta.copy_Y",
+    "statement": "For endpoints in Y, the cap on paths between Y-vertices in the base graph gives the bound B + r after copying X.",
+    "quote": "For endpoints\nin $Y$, an empty reduction uses a copy of the unique common neighbor\n(\\texttt{common\\_unique}), giving \\texttt{copy\\_Y}.",
+    "dependencies": [
+      "core_spec",
+      "common_unique",
+      "separated_subfamily",
+      "split_count"
+    ],
+    "assumptions": [
+      "k ≥ 2, girth greater than 2k and capY A k B."
+    ],
+    "background": []
+  },
+  {
+    "key": "split_count",
+    "declaration": "Theta.split_count",
+    "statement": "If a finite index set maps injectively to copies and all but at most B indices lie over one common base vertex, its cardinality is at most B + r.",
+    "quote": "In each case the\nchosen copies are distinct and lie over a single vertex. The counting\nlemma \\texttt{split\\_count} adds at most $r$ such indices to $B$.",
+    "dependencies": [],
+    "assumptions": [
+      "An injection to X × Fin r, at most B selected indices and equal first coordinates on the complement."
+    ],
+    "background": []
+  },
+  {
+    "key": "head_internal",
+    "declaration": "Theta.head_internal",
+    "statement": "The first second-coordinate label in a list of at least two steps lies in the list with its last second-coordinate label removed.",
+    "quote": "the first $X$-vertex after the start is internal\nsince $k\\ge2$ (\\texttt{head\\_internal}).",
+    "dependencies": [],
+    "assumptions": [
+      "The step list has length at least two."
+    ],
+    "background": []
+  },
+  {
+    "key": "separated_subfamily",
+    "declaration": "Theta.separated_subfamily",
+    "statement": "Separation of Y-labels survives restriction to a subfamily and replacement by sublists of labels, or more generally by lists whose label sets are contained in the originals.",
+    "quote": "Passing to a subfamily and deleting labels preserves separation on\n$Y$ (\\texttt{separated\\_subfamily}).",
+    "dependencies": [],
+    "assumptions": [
+      "A subfamily of a finite separated family, with the Y-label set contained in the original for every index."
+    ],
+    "background": []
+  },
+  {
+    "key": "core_spec",
+    "declaration": "Theta.core_spec",
+    "statement": "Projection followed by reduction gives a simple path with no increase in length and no added Y-labels. An empty core forces the projected endpoints and the first projected X-arrival (or its default) to agree.",
+    "quote": "The lemma \\texttt{core\\_spec} combines projection\nand erasure without increasing length or adding $Y$-vertices.",
+    "dependencies": [
+      "reduce_spec",
+      "project_walk",
+      "project_labels"
+    ],
+    "assumptions": [
+      "The base graph has girth greater than 2k. The copied walk has at most k two-edge steps and distinct Y-labels."
+    ],
+    "background": []
+  },
+  {
+    "key": "project_walk",
+    "declaration": "Theta.project_walk",
+    "statement": "Forgetting copy indices in a walk with endpoints in the copied part gives a base walk between the projected endpoints.",
+    "quote": "Forgetting the copy indices gives a walk in $H$ (\\texttt{project\\_walk})",
+    "dependencies": [],
+    "assumptions": [
+      "A walk for the cloned relation."
+    ],
+    "background": []
+  },
+  {
+    "key": "project_labels",
+    "declaration": "Theta.project_labels",
+    "statement": "Projection preserves the ordered list of Y-labels, including any repetitions.",
+    "quote": "and preserves the full list of $Y$-vertices (\\texttt{project\\_labels}).",
+    "dependencies": [],
+    "assumptions": [],
+    "background": []
+  },
+  {
+    "key": "reduce_spec",
+    "declaration": "Theta.reduce_spec",
+    "statement": "Removing two-edge steps that return to the current X-vertex produces a sublist encoding a simple path with the same endpoints. Empty output implies all X-arrivals were the starting vertex.",
+    "quote": "Thus \\texttt{reduce\\_spec} gives a simple path by deleting steps\n$x,y,x$. If the reduced list is empty, every visited $X$-vertex was\nthe starting vertex.",
+    "dependencies": [
+      "no_return"
+    ],
+    "assumptions": [
+      "Decidable equality on X, girth greater than 2k, a walk of at most k steps with distinct Y-labels."
+    ],
+    "background": []
+  },
+  {
+    "key": "path_ne",
+    "declaration": "Theta.path_ne",
+    "statement": "A nonempty list encoding a simple path between X-vertices has distinct endpoints.",
+    "quote": "A nonempty such path has distinct endpoints\n(\\texttt{path\\_ne}).",
+    "dependencies": [],
+    "assumptions": [
+      "The path predicate holds and the step list is nonempty."
+    ],
+    "background": []
+  },
+  {
+    "key": "no_return",
+    "declaration": "Theta.no_return",
+    "statement": "Prepending a step between different X-vertices through a fresh Y-label to a short simple path cannot create a repeated X-vertex.",
+    "quote": "If a step to a different $X$-vertex precedes\na simple path of fewer than $k$ steps avoiding the new $Y$-vertex,\na later return to the start would give a cycle of length at most\n$2k$ (\\texttt{no\\_return}).",
+    "dependencies": [
+      "to_vertex"
+    ],
+    "assumptions": [
+      "Girth greater than 2k. The suffix has fewer than k two-edge steps and the new Y-vertex does not appear on it."
+    ],
+    "background": []
+  },
+  {
+    "key": "to_vertex",
+    "declaration": "Theta.to_vertex",
+    "statement": "Every X-arrival in a walk is reachable from the start by a nonempty sublist encoding a walk.",
+    "quote": "any later\n$X$-vertex can be reached by a nonempty sublist of steps\n(\\texttt{to\\_vertex}).",
+    "dependencies": [],
+    "assumptions": [
+      "The vertex occurs in the list of X-arrivals of a walk."
+    ],
+    "background": []
+  },
+  {
+    "key": "common_unique",
+    "declaration": "Theta.common_unique",
+    "statement": "Distinct vertices of Y have at most one common neighbor in X.",
+    "quote": "an empty reduction uses a copy of the unique common neighbor\n(\\texttt{common\\_unique})",
+    "dependencies": [],
+    "assumptions": [
+      "k ≥ 2, girth greater than 2k and two proposed common neighbors of distinct vertices in Y."
+    ],
+    "background": []
+  }
+]
