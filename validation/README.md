@@ -2,7 +2,7 @@
 
 [Article and appendix](../theta.pdf) · [Claim map](claims.json) · [Formal statements](report/statements.txt) · [Theorem list](targets.txt) · [Coverage](report/coverage.log) · [Build](report/build.log)
 
-**Scope.** The 14 targets prove Lemma 11 and its supporting results. Theorems 1–3, Lemmas 4–10 and 12, Claim 3.1 and Proposition 3.2 are proved in the paper. The main declaration is `Theta.copy_bound`. Appendix A explains the direct incidence-relation model.
+**Scope.** The 14 targets prove Lemma 16 and its supporting results. Theorems 1 and 2, Corollary 3 and Lemmas 4–15 and 17 are proved in the paper. The main declaration is `Theta.copy_bound`. Appendix A explains the direct incidence-relation model.
 
 The formalization uses Lean 4.34.1 with Mathlib pinned by [lake-manifest.json](../lean/lake-manifest.json). The commands below start in the extracted directory containing `lean/` and `validation/`. Bash 4 or newer, Git, Elan, GNU coreutils, Python 3, zstd, standard build tools and a stable Rust toolchain with Cargo are needed for the full procedure. First use requires a network connection for dependencies.
 

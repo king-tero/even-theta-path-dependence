@@ -1,30 +1,38 @@
 # The dependence on the number of paths in even theta graphs
 
-[![Verify the article package](https://github.com/king-tero/even-theta-path-dependence/actions/workflows/verify.yml/badge.svg)](https://github.com/king-tero/even-theta-path-dependence/actions/workflows/verify.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25526856.svg)](https://doi.org/10.5281/zenodo.25526856)
-
-**Bernardo Quintero** · [ORCID: 0009-0001-4667-150X](https://orcid.org/0009-0001-4667-150X) · **DOI:** [`10.5281/zenodo.25526856`](https://doi.org/10.5281/zenodo.25526856) · **certXiv:** [certxiv:2612.00162](https://certxiv.org/abs/certxiv:2612.00162)
+**Bernardo Quintero** · [ORCID 0009-0001-4667-150X](https://orcid.org/0009-0001-4667-150X)
 
 [Article and appendix](theta.pdf) · [LaTeX](theta.tex) · [Claim map](validation/claims.json) · [Formal statements](validation/report/statements.txt) · [Verification](validation/README.md)
 
-How many edges in an $n$-vertex graph force two vertices to be joined by $t$ internally disjoint paths of length four? The order is $\sqrt{t}\,n^{5/4}$ whenever $A\log n\le t\le n^{1/10}$ for a sufficiently large absolute $A$.
+How many edges force two vertices to be joined by $t$ internally disjoint paths, each of length $\ell$? [Bukh and Tait](https://arxiv.org/pdf/1804.10014#page=2) left open whether their upper bound is tight for even lengths. Theorem 1 rules this out for every even $\ell\ge4$. For each such fixed length, uniformly in $2\le t\le n$,
 
-[Bukh and Tait](https://doi.org/10.1017/S0963548320000012) asked to close the gap for even lengths. For $t$ large, then $n$ sufficiently large in terms of $t$, these are the powers of $t$ multiplying $n^{1+1/\ell}$.
+$$
+\operatorname{ex}(n,\Theta_{\ell,t})
+=O_\ell\left(\sqrt t\, n^{1+1/\ell}
++t^{\ell/(\ell+1)} n^{1+1/(\ell+1)}\right).
+$$
 
-| Length $\ell$ | Earlier lower | Here | Earlier upper | Here |
+For $t$ large and then $n$ sufficiently large in terms of $t$, the following powers of $t$ multiply $n^{1+1/\ell}$.
+
+| Length $\ell$ | Bukh–Tait lower | Here | Bukh–Tait upper | Here |
 |---|---:|---:|---:|---:|
 | 4 | $1/4$ | $3/8$ | $3/4$ | $1/2$ |
-| 6 | $1/6$ | $5/18$ | $5/6$ | $2/3$ |
+| 6 | $1/6$ | $5/18$ | $5/6$ | $1/2$ |
+| 8 | $1/8$ | $7/32$ | $7/8$ | $1/2$ |
+| 10 | $1/10$ | $9/50$ | $9/10$ | $1/2$ |
+| 12 | $1/12$ | $11/72$ | $11/12$ | $1/2$ |
 
-The lower power increases from $1/\ell$ to $2(\ell-1)/\ell^2$ for every fixed even $\ell\ge4$. The large fixed-$t$ gaps remain open. For $t\ge A_\ell\log n$ up to $n$, a different construction gives a lower bound of order $\sqrt{t}\,n^{1+1/\ell}+tn$.
+The lower power is $2(\ell-1)/\ell^2$ for large fixed $t$. The optimal dependence in this regime remains open. For each fixed even $\ell\ge4$ and a sufficiently large constant $A_\ell$, Corollary 3 determines the order $\sqrt t\,n^{1+1/\ell}$ throughout $A_\ell\log n\le t\le n^{2/(\ell(\ell-1))}$. In the first case, Section 4 uses a parity argument for pairs of paths. In the other case, Section 5 compares six-cycle labels and bounds the number of prefixes of paths with a specified set of possible detour lengths.
 
-For length four the upper bound is $O(\sqrt t\,n^{5/4}+t^3n)$ throughout $2\le t\le n$. For length six the bound $O(t^{2/3}n^{7/6})$ holds for $2\le t\le n^{1/15}$. Section 4 explains why copying both sides of the earlier construction can create the forbidden paths, and proves a projection lemma for copying one side.
+## Version history
+
+The [first version](https://doi.org/10.5281/zenodo.25526856), also listed as [certxiv:2612.00162](https://certxiv.org/abs/certxiv:2612.00162), proved the lower bounds and improved the upper powers at lengths four and six. The present revision gives a general upper bound and extends the matching estimates to all even lengths at least four. The archived identifiers refer to the first version.
 
 ## Formal scope
 
-Lean 4.34.1 verifies **Lemma 11**, the projection lemma. [Theta.copy_bound](lean/Theta/Bound.lean) covers both endpoint parts of a bipartite incidence relation. The [14 declarations](validation/targets.txt) include this theorem and its supporting results. Appendix A explains how the definitions encode paths and girth.
+Lean 4.34.1 verifies **Lemma 16**, the projection lemma. [Theta.copy_bound](lean/Theta/Bound.lean) covers both endpoint parts of a bipartite incidence relation. The [14 declarations](validation/targets.txt) include this theorem and its supporting results. Appendix A explains how the definitions encode paths and girth.
 
-Theorems 1–3, Lemmas 4–10 and 12, Claim 3.1 and Proposition 3.2 have written proofs. These include the counting arguments for the upper bounds and the existence of the starting graphs in the lower bounds. The [verification guide](validation/README.md) describes the proof export, external checks and negative controls.
+Theorems 1 and 2, Corollary 3 and Lemmas 4–15 and 17 have written proofs. These include the counting arguments for the upper bounds and the existence of the starting graphs in the lower bounds. The [verification guide](validation/README.md) describes the proof export, external checks and negative controls.
 
 ## Verification and typesetting
 

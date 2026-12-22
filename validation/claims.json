@@ -2,7 +2,7 @@
   {
     "key": "copy_bound",
     "declaration": "Theta.copy_bound",
-    "statement": "Lemma 11. Replacing every vertex in X by r copies with the original incidences gives at most B + r internally disjoint paths of length 2k between distinct endpoints in either part.",
+    "statement": "Lemma 16. Replacing every vertex in X by r copies with the original incidences gives at most B + r internally disjoint paths of length 2k between distinct endpoints in either part.",
     "quote": "The theorem \\texttt{Theta.copy\\_bound} proves\nLemma~\\ref{lem:project} for a bipartite incidence relation $A$ on\ntwo types $X,Y$.",
     "dependencies": [
       "copy_x",
