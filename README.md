@@ -1,6 +1,9 @@
 # The dependence on the number of paths in even theta graphs
 
-**Bernardo Quintero** · [ORCID 0009-0001-4667-150X](https://orcid.org/0009-0001-4667-150X)
+[![Verify the article package](https://github.com/king-tero/even-theta-path-dependence/actions/workflows/verify.yml/badge.svg)](https://github.com/king-tero/even-theta-path-dependence/actions/workflows/verify.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25539100.svg)](https://doi.org/10.5281/zenodo.25539100)
+
+**Bernardo Quintero** · [ORCID 0009-0001-4667-150X](https://orcid.org/0009-0001-4667-150X) · **DOI (v2):** [`10.5281/zenodo.25539100`](https://doi.org/10.5281/zenodo.25539100) · **certXiv:** [certxiv:2612.00162](https://certxiv.org/abs/certxiv:2612.00162)
 
 [Article and appendix](theta.pdf) · [LaTeX](theta.tex) · [Claim map](validation/claims.json) · [Formal statements](validation/report/statements.txt) · [Verification](validation/README.md)
 
